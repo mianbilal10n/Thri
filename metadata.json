@@ -1,0 +1,6 @@
+{
+  "name": "Thrift Kicks",
+  "description": "Authentic thrifted branded sneakers in Pakistan. Curated pairs from Nike, Adidas, New Balance, Puma, ASICS, and Brooks delivered nationwide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

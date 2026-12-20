@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf9ec;
+  --color-cream-dark: #f2f0dc;
+  --color-cream-card: #f5f4ea;
+  --color-olive: #3b3f20;
+  --color-olive-hover: #2c2f17;
+  --color-charcoal: #232323;
+  --color-maroon: #8b2e2e;
+  --color-whatsapp: #25d366;
+  --font-serif-brand: "Playfair Display", Georgia, serif;
+  --font-sans-brand: "Jost", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #faf9ec;
+    color: #232323;
+    font-family: "Jost", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #faf9ec;
+    color: #232323;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #3b3f20;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #3b3f20;
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-body {
+  font-family: "Jost", system-ui, -apple-system, sans-serif;
+}
+
+/* Skeleton shimmer used while product & editorial images load */
+@keyframes tk-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #edece0 25%, #f7f6eb 50%, #edece0 75%);
+  background-size: 200% 100%;
+  animation: tk-shimmer 1.5s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly for horizontal scroll-snap rows */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth fade-in utility */
+@keyframes tk-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: tk-fade-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer,
+  .animate-fade-in {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
